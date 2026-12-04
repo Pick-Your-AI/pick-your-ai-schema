@@ -13,7 +13,8 @@ or external identifiers.**
 | `check_crosswalk.py` | Reproducible check over the real repositories (read-only `git show <sha>:<path>`) |
 | `crosswalk-report.json` | Generated: counts, v1 validity, collisions, references, findings |
 | `alias-seed.jsonl` | Generated: legacy value → canonical `(id, version)` for every value a rule can mint |
-| `schema.sql` | Proposed PostgreSQL 15+ identity tables (not run here: no PostgreSQL on this machine) |
+| `schema.sql` | Proposed PostgreSQL 15+ identity tables, beside (not inside) v1 |
+| `tests/schema_smoke.sql` | Self-checking PostgreSQL smoke test: valid seed rows load, 12 invalid rows are refused |
 | `tests/test_identity.py` | Unit, end-to-end (synthetic git repos) and reproduction tests |
 
 ## Proposal
@@ -129,6 +130,8 @@ node ids) are not catalog identities.
 5. Whether `nvidia-rtx-pro-6000-blackwell-workstation` (research accelerator) and the
    hardware PR #2 gpu are one entity. Same question for future cross-repo slug overlaps.
 6. Namespaces for license and currency entities (#42), if they get ids.
+7. Sibling drafts should take the 120-character cap once adopted. #43 currently allows
+   opaque ids of 3–160 characters, and anything over 120 would fail v1.
 
 ## Run
 
@@ -136,6 +139,7 @@ node ids) are not catalog identities.
 python -m unittest discover -s identity/tests -v          # offline: rules, synthetic e2e, committed outputs
 python identity/check_crosswalk.py --root research=PATH --root hardware=PATH ... --check
 PYA_SOURCE_MANIFEST=sources.json python -m unittest discover -s identity/tests   # also reproduce
+psql -X -v ON_ERROR_STOP=1 -d <scratch db> -f identity/tests/schema_smoke.sql    # PostgreSQL 15+
 ```
 
 `--manifest` takes `{"<repo>": {"root": "<local clone>"}}`. Each clone only needs the
