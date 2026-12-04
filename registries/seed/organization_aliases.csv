@@ -1,0 +1,14 @@
+alias_kind,alias,organization_id
+display_name,Amazon Web Services,org.amazon-web-services
+display_name,Anthropic,org.anthropic
+display_name,BAAI,org.baai
+display_name,Cloudflare,org.cloudflare
+display_name,Google,org.google
+display_name,Hugging Face,org.hugging-face
+display_name,intfloat,org.intfloat
+display_name,Modal,org.modal
+display_name,NVIDIA,org.nvidia
+display_name,OpenAI,org.openai
+display_name,Qwen,org.qwen
+display_name,Runpod,org.runpod
+v1_vendor_string,NVIDIA,org.nvidia
