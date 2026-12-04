@@ -7,7 +7,7 @@ The Postgres database design behind the Pick Your AI catalog: tables, migrations
 
 ## Scope
 
-- **Here:** the database schema (DDL, migrations, seed and test data, ID and storage decisions).
+- **Here:** the database schema (DDL, migrations, seed and test data, ID and storage decisions). The proposed ID scheme and cross-repo crosswalk for #40 are in [`identity/`](identity/README.md).
 - **Not here:** the shared data contract. JSON Schemas, the OpenAPI spec and component types stay in [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research) (`contracts/v1`), and contract changes go through research #40. This repo builds on that contract.
 
 ## Open work
