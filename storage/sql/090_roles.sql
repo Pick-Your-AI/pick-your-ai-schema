@@ -1,4 +1,4 @@
--- Pick Your AI catalog storage: DRAFT for review (internal-discussion #41).
+-- Proposed Pick Your AI catalog storage design.
 -- File 090 (optional): least-privilege group roles, following the v1 SQL
 -- guidance "grant application roles INSERT and SELECT (not UPDATE or DELETE)
 -- on revision/quote/ruleset tables". Role names are placeholders for review;

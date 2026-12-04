@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Issue | internal-discussion #41 (part of #19) |
+| Scope | Catalog authoring and publication |
 | Status | **Proposed. Not adopted.** Needs review by the #41 lead and the receiving service owner. Contract changes go through research #40. |
 | Recommendation | Option C: normalized authoring tables, with immutable v1 snapshots published from them into the unchanged `ai_builder` tables |
 | Draft DDL | [`sql/`](sql/), tested live by [`tests/`](tests/) |

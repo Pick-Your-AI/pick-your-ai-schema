@@ -1,4 +1,4 @@
--- Pick Your AI catalog storage: DRAFT for review (internal-discussion #41).
+-- Proposed Pick Your AI catalog storage design.
 -- File 030: price rates, compatibility rules and kind-level dependency edges.
 --
 -- v1 publishes these inside pricebook, ruleset and dependency-graph documents

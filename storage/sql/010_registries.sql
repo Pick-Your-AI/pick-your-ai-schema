@@ -1,4 +1,4 @@
--- Pick Your AI catalog storage: DRAFT for review (internal-discussion #41).
+-- Proposed Pick Your AI catalog storage design.
 -- Status: proposed, not adopted. PostgreSQL 15+.
 --
 -- Load order: the frozen v1 reference DDL (schema ai_builder) first, then

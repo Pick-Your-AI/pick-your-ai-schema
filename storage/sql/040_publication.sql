@@ -1,4 +1,4 @@
--- Pick Your AI catalog storage: DRAFT for review (internal-discussion #41).
+-- Proposed Pick Your AI catalog storage design.
 -- File 040: immutable publication records, v1 projections, publish and
 -- import functions.
 --

@@ -1,4 +1,4 @@
--- Pick Your AI catalog storage: DRAFT for review (internal-discussion #41).
+-- Proposed Pick Your AI catalog storage design.
 -- File 020: items, item versions, evidence and item links.
 
 -- Stable identity. id follows the v1 common id pattern. kind is part of the
