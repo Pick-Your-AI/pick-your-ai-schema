@@ -1,0 +1,16 @@
+id,quantity_kind,unit_label,contract_status,transfer_direction,transfer_scope,description
+agent_run,runs,run,v1,,,One agent run.
+cached_input_tokens_1m,tokens,1M tokens,v1,,,One million cache-hit input tokens.
+cpu_hour,time,CPU hour,v1,,,One CPU hour.
+embedding_tokens_1m,tokens,1M tokens,v1,,,One million embedding input tokens.
+gpu_hour,time,GPU hour,v1,,,One GPU (or replica) hour as defined by the rate conditions.
+input_tokens_1m,tokens,1M tokens,v1,,,One million input tokens.
+license_month,license,license-month,v1,,,One license for one month.
+one_time,one_time,one-time,v1,,,One-time charge.
+output_tokens_1m,tokens,1M tokens,v1,,,One million output tokens.
+request,requests,request,v1,,,One request as defined by the rate conditions.
+seat_month,seats,seat-month,v1,,,One seat for one month.
+storage_gb_month,storage,GB-month,v1,,,One GB stored for one month; byte and month definitions follow the vendor.
+vector_gb_month,storage,GB-month,v1,,,One GB of vector index for one month.
+egress_internet_gb,data_transfer,GB,vnext_proposed,egress,internet,One GB transferred out to the public Internet; byte definition follows the vendor.
+egress_inter_region_gb,data_transfer,GB,vnext_proposed,egress,inter_region,One GB transferred between two regions of the same provider.
