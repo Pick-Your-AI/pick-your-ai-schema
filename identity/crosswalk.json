@@ -1,0 +1,285 @@
+{
+  "format": "pya-identity-crosswalk-config-v1",
+  "status": "proposal-not-adopted",
+  "repos": {
+    "research": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-research",
+      "refs": {
+        "main": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+        "pr526": "2c92bee9b48e80471750710d5f823778aff663e4",
+        "pr532": "bb95bce54e83cb81379894a175b924da22300b1b",
+        "pr533": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159"
+      }
+    },
+    "catalog-pipeline": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline",
+      "refs": {
+        "main": "a568ef2ebe4035175c51f2fee521a630981cc39a",
+        "pr114": "0f8558a1e85a4ce875540b23c0bd31086ef22631"
+      }
+    },
+    "datasets": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-datasets",
+      "refs": {
+        "main": "7b4622c874113367c0c4f4acbdd557ed44414c50",
+        "pr90": "a781e84cf3ec9de25de8cee010fd9926788b3486"
+      }
+    },
+    "applications": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-applications",
+      "refs": {
+        "main": "96b3c6d8e504008eec63118183d0c169bba35171"
+      }
+    },
+    "papers": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-papers",
+      "refs": {
+        "main": "12a9948799ed73e6efe468418e9d339dc5a1ff14"
+      }
+    },
+    "hardware": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-hardware",
+      "refs": {
+        "pr2": "27969803ab491435f59d1fb87a26ff5d9edea21d"
+      }
+    },
+    "website": {
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-website",
+      "refs": {
+        "pr365": "c920729b48b5c2c664f97e90a70829f09976bc5e"
+      }
+    }
+  },
+  "grammars": {
+    "v1.cat": {
+      "repo": "research",
+      "published": {"ref": "main", "path": "contracts/v1/schemas/common.schema.json", "pattern": "^[a-z][a-z0-9._:-]{2,119}$"},
+      "match": "^cat\\.",
+      "rule": "cat_checked",
+      "scope": "entity",
+      "note": "Frozen v1 id pattern; v1 examples and some research proposals use cat.<kind>.<slug>."
+    },
+    "research.kind_dot": {
+      "repo": "research",
+      "published": {"ref": "main", "path": "contracts/v1/schemas/common.schema.json", "pattern": "^[a-z][a-z0-9._:-]{2,119}$"},
+      "match": "^[a-z][a-z0-9_]*\\.",
+      "kind_segment": true,
+      "rule": "cat_prepend",
+      "scope": "entity",
+      "note": "Convention only: <kind>.<slug>, first segment equal to the record kind."
+    },
+    "research.bare_slug": {
+      "repo": "research",
+      "published": {"ref": "main", "path": "contracts/v1/schemas/common.schema.json", "pattern": "^[a-z][a-z0-9._:-]{2,119}$"},
+      "match": "^[a-z0-9][a-z0-9._-]*$",
+      "rule": "kind_prefix",
+      "scope": "entity",
+      "note": "Convention only: a slug that does not encode the kind, e.g. nvidia-a100-80gb or aws-ec2."
+    },
+    "research.pricebook_id": {
+      "repo": "research",
+      "published": {"ref": "main", "path": "contracts/v1/schemas/common.schema.json", "pattern": "^[a-z][a-z0-9._:-]{2,119}$"},
+      "match": "^[a-z][a-z0-9._-]*$",
+      "rule": "register",
+      "scope": "v1_document",
+      "note": "v1 Pricebook document id; kept verbatim in its document table, not a catalog entity."
+    },
+    "research.pricebook_rate_id": {
+      "repo": "research",
+      "published": {"ref": "main", "path": "contracts/v1/schemas/common.schema.json", "pattern": "^[a-z][a-z0-9._:-]{2,119}$"},
+      "match": "^[a-z][a-z0-9._-]*$",
+      "rule": "scoped",
+      "scope": "scoped",
+      "note": "Rate id inside one pricebook."
+    },
+    "research.evidence_slug": {
+      "repo": "research",
+      "published": null,
+      "match": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "rule": "alias_only",
+      "scope": "evidence",
+      "note": "Evidence file id with no kind field and no published pattern; some use uppercase. Cannot be minted by rule."
+    },
+    "t1.candidate_name": {
+      "repo": "research",
+      "published": null,
+      "match": "^.+$",
+      "rule": "not_identity",
+      "scope": "not_identity",
+      "note": "PR526 candidate spelling; a display name, never an identifier."
+    },
+    "t1.recorded_ref": {
+      "repo": "research",
+      "published": null,
+      "match": "^.+$",
+      "rule": "not_identity",
+      "scope": "external",
+      "note": "PR526 recorded repository locator, API selector or snapshot name: external identifier."
+    },
+    "pipeline.urn": {
+      "repo": "catalog-pipeline",
+      "published": {"ref": "main", "path": "schemas/v0.1/catalog-record.schema.json", "pattern": "^urn:pya:[a-z0-9][a-z0-9:._-]+$"},
+      "match": "^urn:pya:",
+      "rule": "alias_only",
+      "scope": "entity",
+      "note": "Opaque URN; the trailing :<n> is not defined as id or revision. All current values are synthetic."
+    },
+    "pipeline.urn_child": {
+      "repo": "catalog-pipeline",
+      "published": {"ref": "main", "path": "schemas/v0.1/catalog-record.schema.json", "pattern": "^urn:pya:[a-z0-9][a-z0-9:._-]+$"},
+      "match": "^urn:pya:.*:claim:",
+      "rule": "scoped",
+      "scope": "scoped",
+      "note": "Claim URN nested under its record URN."
+    },
+    "datasets.record_id": {
+      "repo": "datasets",
+      "published": {"ref": "main", "path": "schemas/dataset-record.schema.json", "pattern": "(dataset|benchmark)\\.[a-z0-9][a-z0-9._-]*"},
+      "match": "^(dataset|benchmark)\\.",
+      "rule": "identity",
+      "scope": "entity"
+    },
+    "datasets.version_id": {
+      "repo": "datasets",
+      "published": {"ref": "main", "path": "schemas/dataset-record.schema.json", "pattern": "(dataset|benchmark)\\.[a-z0-9][a-z0-9._-]*@[A-Za-z0-9._+-]+"},
+      "match": "^(dataset|benchmark)\\.[^@]+@",
+      "rule": "at_version",
+      "scope": "version"
+    },
+    "datasets.local_id": {
+      "repo": "datasets",
+      "published": {"ref": "main", "path": "schemas/dataset-record.schema.json", "pattern": "[a-z0-9][a-z0-9._-]*"},
+      "match": "^[a-z0-9][a-z0-9._-]*$",
+      "rule": "scoped",
+      "scope": "scoped",
+      "note": "split_id (and PR90 subset_id/config_id): local to the containing version."
+    },
+    "datasets.source_id": {
+      "repo": "datasets",
+      "published": {"ref": "main", "path": "schemas/dataset-record.schema.json", "pattern": "source\\.[a-z0-9][a-z0-9._-]*"},
+      "match": "^source\\.",
+      "rule": "scoped",
+      "scope": "scoped",
+      "note": "Source metadata id local to one record."
+    },
+    "applications.entity": {
+      "repo": "applications",
+      "published": {"ref": "main", "path": "schemas/application.schema.json", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+      "match": "^(app|offering|release|vendor|integration|family|price):",
+      "rule": "colon_namespace",
+      "scope": "entity"
+    },
+    "applications.scoped": {
+      "repo": "applications",
+      "published": {"ref": "main", "path": "schemas/application.schema.json", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+      "match": "^(claim|source|rights|sighting|observation):",
+      "rule": "scoped",
+      "scope": "scoped",
+      "note": "Claim, source, rights, sighting and observation ids repeat across records; record-scoped."
+    },
+    "papers.entity": {
+      "repo": "papers",
+      "published": {"ref": "main", "path": "schemas/scholarly-record.schema.json", "pattern": "^[a-z][a-z0-9_.:-]*$"},
+      "match": "^(paper|manifestation)\\.",
+      "rule": "identity",
+      "scope": "entity",
+      "note": "Revision nodes such as paper.arxiv.1803.09010.v8 stay distinct ids; the .vN suffix is not parsed as a version."
+    },
+    "papers.register": {
+      "repo": "papers",
+      "published": {"ref": "main", "path": "schemas/graph-edge.schema.json", "pattern": "^[a-z][a-z0-9_.:-]*$"},
+      "match": "^(edge|check|source|rights)\\.",
+      "rule": "register",
+      "scope": "register",
+      "note": "Papers graph, evidence and rights register ids; kept verbatim in their registers."
+    },
+    "hardware.slug": {
+      "repo": "hardware",
+      "published": {"ref": "pr2", "path": "catalog/proposed/README.md", "pattern": "^[a-z][a-z0-9._:-]{2,119}$"},
+      "match": "^[a-z0-9][a-z0-9._-]*$",
+      "rule": "kind_prefix",
+      "scope": "entity",
+      "note": "Bare slug, unique across all proposed kinds, file named <id>.json."
+    },
+    "website.demo_key": {
+      "repo": "website",
+      "published": null,
+      "match": "^.+$",
+      "rule": "alias_only",
+      "scope": "demo",
+      "note": "Voice-builder demo keys (provider:model, provider:gpu:product); not catalog records."
+    }
+  },
+  "record_sets": [
+    {"name": "research.catalog_proposals", "repo": "research", "ref": "main", "glob": "catalog/proposals/*.json",
+     "records": "", "id_field": "id", "kind_field": "kind", "grammars": ["v1.cat", "research.kind_dot", "research.bare_slug"], "unique": "set",
+     "ref_keys": ["provider_ref", "accelerator_ref", "accelerator_refs", "hosting_ref", "compute_profile_ref", "storage_ref", "base_model_ref", "training_framework_ref", "training_dataset_ref", "dataset_refs", "data_source_refs", "tool_refs", "associated_tool_refs"],
+     "ref_targets": ["research.catalog_proposals", "research.v1_example_catalog"]},
+    {"name": "research.v1_example_catalog", "repo": "research", "ref": "main", "glob": "contracts/v1/examples/catalog.json",
+     "records": "items[]", "id_field": "id", "kind_field": "kind", "grammars": ["v1.cat"], "unique": "set"},
+    {"name": "research.pr532_pricebooks", "repo": "research", "ref": "pr532", "glob": "pricing/proposals/*.json",
+     "records": "", "id_field": "id", "grammars": ["research.pricebook_id"], "unique": "set"},
+    {"name": "research.pr532_rates", "repo": "research", "ref": "pr532", "glob": "pricing/proposals/*.json",
+     "records": "rates[]", "id_field": "id", "grammars": ["research.pricebook_rate_id"], "unique": "file",
+     "ref_keys": ["catalog_item_id"], "ref_targets": ["research.catalog_proposals", "hardware.pr2_records"]},
+    {"name": "research.pr533_evidence", "repo": "research", "ref": "pr533", "glob": "evidence/*.json",
+     "records": "", "id_field": "id", "grammars": ["research.evidence_slug"], "unique": "set"},
+    {"name": "research.pr526_candidates", "repo": "research", "ref": "pr526", "glob": "research/T1-model-selection/identity-crosswalk/rows.jsonl",
+     "jsonl": true, "records": "", "id_field": "candidate", "grammars": ["t1.candidate_name"], "unique": "none"},
+    {"name": "research.pr526_recorded_refs", "repo": "research", "ref": "pr526", "glob": "research/T1-model-selection/identity-crosswalk/rows.jsonl",
+     "jsonl": true, "records": "identity_refs[]", "id_field": "value|repository", "grammars": ["t1.recorded_ref"], "unique": "none"},
+    {"name": "pipeline.v0_1_examples", "repo": "catalog-pipeline", "ref": "main", "glob": "examples/synthetic-*.json",
+     "records": "", "id_field": "id", "kind_field": "entity_kind", "grammars": ["pipeline.urn"], "unique": "set",
+     "ref_keys": ["record_id"], "ref_targets": ["pipeline.v0_1_examples"]},
+    {"name": "pipeline.v0_1_claims", "repo": "catalog-pipeline", "ref": "main", "glob": "examples/synthetic-*.json",
+     "records": "claims[]", "id_field": "id", "grammars": ["pipeline.urn_child"], "unique": "file"},
+    {"name": "pipeline.pr114_entities", "repo": "catalog-pipeline", "ref": "pr114", "glob": "examples/synthetic/entities.json",
+     "records": "[]", "id_field": "id", "kind_field": "entity_kind", "grammars": ["pipeline.urn"], "unique": "set"},
+    {"name": "datasets.records", "repo": "datasets", "ref": "main", "glob": "examples/*.json",
+     "records": "", "id_field": "record_id", "grammars": ["datasets.record_id"], "unique": "set"},
+    {"name": "datasets.versions", "repo": "datasets", "ref": "main", "glob": "examples/*.json",
+     "records": "versions[]", "id_field": "version_id", "grammars": ["datasets.version_id"], "unique": "set"},
+    {"name": "datasets.splits", "repo": "datasets", "ref": "main", "glob": "examples/*.json",
+     "records": "versions[].splits[]", "id_field": "split_id", "grammars": ["datasets.local_id"], "unique": "none"},
+    {"name": "datasets.sources", "repo": "datasets", "ref": "main", "glob": "examples/*.json",
+     "records": "sources[]", "id_field": "source_id", "grammars": ["datasets.source_id"], "unique": "file"},
+    {"name": "datasets.pr90_records", "repo": "datasets", "ref": "pr90", "glob": "examples/*.json",
+     "records": "", "id_field": "record_id", "grammars": ["datasets.record_id"], "unique": "set"},
+    {"name": "datasets.pr90_versions", "repo": "datasets", "ref": "pr90", "glob": "examples/*.json",
+     "records": "versions[]", "id_field": "version_id", "grammars": ["datasets.version_id"], "unique": "set"},
+    {"name": "applications.records", "repo": "applications", "ref": "main", "glob": "data/applications/*.json",
+     "records": "", "id_field": "record_id", "grammars": ["applications.entity"], "unique": "set",
+     "ref_keys": ["product_id", "vendor_id", "family_id", "target_id", "offering_id"], "ref_targets": ["applications.records", "applications.entities"]},
+    {"name": "applications.entities", "repo": "applications", "ref": "main", "glob": "data/applications/*.json",
+     "records": "entities[]", "id_field": "id", "grammars": ["applications.entity"], "unique": "set"},
+    {"name": "applications.fixtures", "repo": "applications", "ref": "main", "glob": "tests/fixtures/*.json",
+     "records": "", "id_field": "record_id", "grammars": ["applications.entity"], "unique": "set"},
+    {"name": "applications.claims", "repo": "applications", "ref": "main", "glob": "data/applications/*.json",
+     "records": "claims[]", "id_field": "id", "grammars": ["applications.scoped"], "unique": "file"},
+    {"name": "applications.sources", "repo": "applications", "ref": "main", "glob": "data/applications/*.json",
+     "records": "sources[]", "id_field": "id", "grammars": ["applications.scoped"], "unique": "file"},
+    {"name": "applications.fixture_scoped", "repo": "applications", "ref": "main", "glob": "tests/fixtures/*.json",
+     "records": "claims[]|sources[]|rights_decisions[]", "id_field": "id", "grammars": ["applications.scoped"], "unique": "file"},
+    {"name": "applications.sightings", "repo": "applications", "ref": "main", "glob": "research/candidates/*.json",
+     "records": "sightings[]", "id_field": "id", "grammars": ["applications.scoped"], "unique": "set",
+     "ref_keys": ["product_id"], "ref_targets": ["applications.records"]},
+    {"name": "papers.catalog_records", "repo": "papers", "ref": "main", "glob": "catalog/proposals/*.json",
+     "records": "", "id_field": "record_id", "grammars": ["papers.entity"], "unique": "set"},
+    {"name": "papers.graph_nodes", "repo": "papers", "ref": "main", "glob": "research/graph.json",
+     "records": "nodes[]", "id_field": "id", "kind_field": "kind", "grammars": ["papers.entity"], "unique": "set",
+     "ref_keys": ["record_id"], "ref_targets": ["papers.catalog_records"]},
+    {"name": "papers.graph_edges", "repo": "papers", "ref": "main", "glob": "research/graph.json",
+     "records": "edges[]", "id_field": "id", "grammars": ["papers.register"], "unique": "set",
+     "ref_keys": ["subject", "object"], "ref_targets": ["papers.graph_nodes"]},
+    {"name": "papers.registers", "repo": "papers", "ref": "main", "glob": "sources/*.json|evidence/*.json",
+     "records": "*[]", "id_field": "id", "grammars": ["papers.register"], "unique": "set"},
+    {"name": "hardware.pr2_records", "repo": "hardware", "ref": "pr2", "glob": "catalog/proposed/*/*.json",
+     "records": "", "id_field": "id", "kind_field": "kind", "grammars": ["hardware.slug"], "unique": "set",
+     "ref_keys": ["ref", "board", "module", "cpu_ref", "item_ref", "psu", "case", "cooler", "system", "soc", "gpus", "cpus", "gpu", "device"],
+     "ref_targets": ["hardware.pr2_records"], "ref_ignore": "\\s"},
+    {"name": "website.pr365_catalog", "repo": "website", "ref": "pr365", "glob": "demo/voice-builder/catalog.json",
+     "records": "models[]|hardware[]|hosts[]|families[]|needs[]|devices[]", "id_field": "id", "grammars": ["website.demo_key"], "unique": "file"},
+    {"name": "website.pr365_offers", "repo": "website", "ref": "pr365", "glob": "demo/voice-builder/offers/*.json",
+     "records": "endpoints[]|rentals[]|plans[]|models[]|providers[]", "id_field": "id", "grammars": ["website.demo_key"], "unique": "file"}
+  ]
+}
