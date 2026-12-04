@@ -261,8 +261,8 @@ def _columns_problems(doc):
                 err = _check_value(kind, value, allowed)
                 if err:
                     problems.append(f"{where}.{name}: {err}")
-                if name in ID_COLUMNS and isinstance(value, str) and not 3 <= len(value) <= 160:
-                    problems.append(f"{where}.{name}: length must be 3..160")
+                if name in ID_COLUMNS and isinstance(value, str) and not 3 <= len(value) <= 120:
+                    problems.append(f"{where}.{name}: length must be 3..120 (v1 id limit)")
             key = tuple(row.get(k) for k in PRIMARY_KEYS[table])
             if key in seen:
                 problems.append(f"{where}: duplicate primary key {key}")

@@ -240,6 +240,11 @@ class NegativeValidation(unittest.TestCase):
         self.assertProblem(self.mutate(lambda d: d["artifact_engine_support"][1].update(support="supported")),
                            "resolve to unknown")
 
+    def test_id_length_capped_at_v1_limit(self):
+        ok = self.mutate(lambda d: d["model_release"][2].update(release_id="r" * 120))
+        self.assertEqual(ok, [])
+        self.assertProblem(self.mutate(lambda d: d["model_release"][2].update(release_id="r" * 121)), "3..120")
+
     def test_unknown_column(self):
         problems = self.mutate(lambda d: d["model_release"][0].update(parameters_b=7))
         self.assertProblem(problems, "unknown column parameters_b")
@@ -441,6 +446,7 @@ class SqlSchema(unittest.TestCase):
                                          "provider_ref, selector_kind, access_mode, capability_basis, origin) VALUES "
                                          "('off.bad', 'rel.fixture-unfiled', 'art.fixture-aurora-7b-v1.q4km', 'p', "
                                          "'unknown', 'api', 'unknown', 'curated')",
+            "id over 120": "INSERT INTO model_family (family_id, display_name) VALUES ('" + "f" * 121 + "', 'x')",
             "unknown release": "INSERT INTO model_artifact (artifact_id, release_id, derivation, lineage_evidence, "
                                "format) VALUES ('art.v', 'rel.missing', 'original', 'publisher', 'gguf')",
             "duplicate v1 id": "INSERT INTO model_offering (offering_link_id, release_id, provider_ref, selector_kind, "

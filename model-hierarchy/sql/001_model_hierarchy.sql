@@ -21,7 +21,7 @@ SET search_path TO model_hierarchy;
 -- Never used to pin reproducibility; releases may stay unattached until a
 -- source establishes membership (crosswalk profile family_unresolved).
 CREATE TABLE model_family (
-    family_id      text PRIMARY KEY CHECK (length(family_id) BETWEEN 3 AND 160),
+    family_id      text PRIMARY KEY CHECK (length(family_id) BETWEEN 3 AND 120),
     display_name   text NOT NULL CHECK (length(display_name) BETWEEN 1 AND 180),
     publisher_ref  text,
     description    text,
@@ -32,7 +32,7 @@ CREATE TABLE model_family (
 -- snapshot. Capability columns are publisher-declared release defaults; an
 -- offering can carry route-scoped overrides (model_offering.spec_overrides).
 CREATE TABLE model_release (
-    release_id              text PRIMARY KEY CHECK (length(release_id) BETWEEN 3 AND 160),
+    release_id              text PRIMARY KEY CHECK (length(release_id) BETWEEN 3 AND 120),
     family_id               text REFERENCES model_family (family_id),
     display_name            text NOT NULL CHECK (length(display_name) BETWEEN 1 AND 180),
     version                 text NOT NULL CHECK (length(version) >= 1),
@@ -66,7 +66,7 @@ CREATE TABLE model_release (
 -- repository revision in one format/quantization. A converted or quantized
 -- artifact is its own row; it is never relabelled as the original checkpoint.
 CREATE TABLE model_artifact (
-    artifact_id          text PRIMARY KEY CHECK (length(artifact_id) BETWEEN 3 AND 160),
+    artifact_id          text PRIMARY KEY CHECK (length(artifact_id) BETWEEN 3 AND 120),
     release_id           text NOT NULL REFERENCES model_release (release_id),
     parent_artifact_id   text REFERENCES model_artifact (artifact_id),
     derivation           text NOT NULL CHECK (derivation IN ('original', 'converted', 'quantized', 'merged', 'adapter')),
@@ -105,7 +105,7 @@ CREATE TABLE model_artifact_file (
 -- provider_ref / offering_ref stay plain text until #42 lands provider and
 -- provider-offering tables; then they become foreign keys.
 CREATE TABLE model_offering (
-    offering_link_id  text PRIMARY KEY CHECK (length(offering_link_id) BETWEEN 3 AND 160),
+    offering_link_id  text PRIMARY KEY CHECK (length(offering_link_id) BETWEEN 3 AND 120),
     release_id        text NOT NULL REFERENCES model_release (release_id),
     artifact_id       text,
     provider_ref      text NOT NULL CHECK (length(provider_ref) >= 1),

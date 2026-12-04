@@ -157,7 +157,7 @@ engine support and `list_complete`.
   `(model_offering.v1_catalog_id, model_release.version)` for v1-derived rows. A
   later migration can add a nullable FK from `model_offering` to that table. The FK is
   left out here so this proposal stays valid on its own.
-- IDs are opaque text, 3–160 characters, until #40 picks a scheme. `v1_catalog_id` still
+- IDs are opaque text, 3–120 characters (the v1 id pattern limit, matching the #40 draft at `4a18d25`), until #40 picks a scheme. `v1_catalog_id` still
   enforces the v1 pattern. The public fixture uses readable placeholder ids; changing
   them to #40 ids changes no structure.
 - `provider_ref` and `offering_ref` are plain text until #42 lands provider and
