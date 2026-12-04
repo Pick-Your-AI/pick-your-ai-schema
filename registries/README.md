@@ -1,6 +1,6 @@
 # Registries: organizations, licenses, regions, currencies and rate meters
 
-Proposal for internal-discussion #42 (part of #19). Contract changes go through
+Registry design for the catalog database. Contract changes go through
 research #40. Status: **draft for review**. Nothing here changes the frozen
 contract `contracts/v1` in pick-your-ai-research.
 

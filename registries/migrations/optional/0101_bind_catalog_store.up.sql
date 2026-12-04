@@ -1,5 +1,5 @@
 -- OPTIONAL binding of the registries to the normalized catalog storage draft
--- (internal-discussion #41, schema catalog_store). Apply only when both exist:
+-- (the normalized storage proposal in catalog_store). Apply only when both exist:
 --   registries 0001-0003 in schema pya_registry, and catalog_store 010-030.
 -- Live v1 storage has only JSON snapshots (ai_builder.*); without catalog_store
 -- the registries stay standalone and this file is not applied.
