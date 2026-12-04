@@ -1,0 +1,85 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "id": "cat.model.fixture",
+    "kind": "model",
+    "tier": "T1",
+    "name": "FICTIONAL Model",
+    "version": "2026.10-demo",
+    "status": "active",
+    "billing_class": "included",
+    "spec": {
+      "provider_ref": "cat.model_provider.fixture",
+      "model_type": "generative",
+      "modalities_in": [
+        "text"
+      ],
+      "modalities_out": [
+        "text"
+      ],
+      "context_window_tokens": 8192,
+      "max_output_tokens": 1024,
+      "supports_tool_calling": true,
+      "supports_json_schema": true,
+      "supports_fine_tuning": true,
+      "access_modes": [
+        "weights"
+      ],
+      "weight_access": "open",
+      "model_formats": [
+        "safetensors"
+      ],
+      "supported_precisions": [
+        "fp16",
+        "int8"
+      ],
+      "min_weights_vram_gb": 12
+    },
+    "license": {
+      "spdx_id": "TEST-ONLY",
+      "commercial_use_allowed": true,
+      "self_hosting_allowed": true
+    },
+    "provenance": [
+      {
+        "checked_at": "2026-10-16T09:00:00Z",
+        "verification_status": "user_supplied",
+        "notes": "FICTIONAL TEST FIXTURE. Not vendor specification or commercial pricing."
+      }
+    ],
+    "updated_at": "2026-10-16T09:00:00Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "cat.inference_engine.fixture",
+    "kind": "inference_engine",
+    "tier": "T2",
+    "name": "FICTIONAL Inference Engine",
+    "version": "2026.10-demo",
+    "status": "active",
+    "billing_class": "included",
+    "spec": {
+      "backends": [
+        "cuda"
+      ],
+      "model_formats": [
+        "safetensors"
+      ],
+      "supported_precisions": [
+        "fp16",
+        "int8"
+      ],
+      "supports_tool_calling": true,
+      "supports_multi_gpu": true,
+      "max_batch_size": 8
+    },
+    "provenance": [
+      {
+        "checked_at": "2026-10-16T09:00:00Z",
+        "verification_status": "user_supplied",
+        "notes": "FICTIONAL TEST FIXTURE. Not vendor specification or commercial pricing."
+      }
+    ],
+    "updated_at": "2026-10-16T09:00:00Z"
+  }
+]
