@@ -130,8 +130,8 @@ node ids) are not catalog identities.
 5. Whether `nvidia-rtx-pro-6000-blackwell-workstation` (research accelerator) and the
    hardware PR #2 gpu are one entity. Same question for future cross-repo slug overlaps.
 6. Namespaces for license and currency entities (#42), if they get ids.
-7. Sibling drafts should take the 120-character cap once adopted. #43 currently allows
-   opaque ids of 3–160 characters, and anything over 120 would fail v1.
+7. Sibling schema drafts must keep the 3–120 character limit (#42 seeds and #43 ids
+   already do), because anything longer would fail v1.
 
 ## Run
 
