@@ -1,5 +1,7 @@
 # Glossary
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/glossaries/schema)
+
 Draft. No term here is frozen. The hand-back copy is `vocab/pick-your-ai-schema.yaml` in [Knowledge-Base](https://github.com/Pick-Your-AI/Knowledge-Base).
 
 Basis: **defined** = this repository states the meaning; **named** = the word is used without a definition; **planned** = appears only in open work; **extracted** = read from a field or file name. Seed IDs carry the Knowledge-Base definition.
