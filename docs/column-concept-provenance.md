@@ -16,7 +16,7 @@ The following are exact targets in existing local proposals. Source revision and
 | --- | --- | --- | --- |
 | Schema #4, `Pick-Your-AI/pick-your-ai-schema` at `d07135d16b38673a1b9bc24b2922b9998b867267`, [`model-hierarchy/sql/001_model_hierarchy.sql`, lines 31–48](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/d07135d16b38673a1b9bc24b2922b9998b867267/model-hierarchy/sql/001_model_hierarchy.sql#L31-L48) | `model_hierarchy.model_release.context_window_tokens` | `term.context.window_tokens` (integer, tokens): publisher-declared maximum request capacity for one release. It is not the total tokens requested by a particular build (`term.context.requested_tokens`). | Candidate; exact meaning is draft in KB. Offering overrides remain route-scoped and should not be silently treated as the release default. |
 | Same Schema #4 revision and SQL source, [lines 47–48](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/d07135d16b38673a1b9bc24b2922b9998b867267/model-hierarchy/sql/001_model_hierarchy.sql#L47-L48) | `model_hierarchy.model_release.max_output_tokens` | `term.model.max_output_tokens` (integer, tokens): provider's per-response generation ceiling. It is not `term.context.reserved_output_tokens`, the amount a user selection reserves. | Candidate; both concepts remain draft. |
-| Schema #5, `Pick-Your-AI/pick-your-ai-schema` at `7590936ca565f3557b89e338d4e971bc1f6763fe`, [`storage/sql/020_items.sql`, lines 31–45](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/7590936ca565f3557b89e338d4e971bc1f6763fe/storage/sql/020_items.sql#L31-L45), and [`catalog-item.schema.json`, `spec_model.context_window_tokens`, lines 272–325](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/7590936ca565f3557b89e338d4e971bc1f6763fe/storage/vendor/contracts-v1/schemas/catalog-item.schema.json#L272-L325) | `catalog_store.item_versions.spec`, joined to `catalog_store.items.kind = 'model'`, member `/context_window_tokens` in `spec_model` | `term.context.window_tokens` (integer, tokens), with the same distinction from per-request budget above. | Candidate JSON-member mapping. The kind join is part of the target identity; `spec` as a whole must not receive this term. |
+| Schema #5, `Pick-Your-AI/pick-your-ai-schema` at `7590936ca565f3557b89e338d4e971bc1f6763fe`, [`storage/sql/020_items.sql`, lines 31–45](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/7590936ca565f3557b89e338d4e971bc1f6763fe/storage/sql/020_items.sql#L31-L45), and [`catalog-item.schema.json`, `spec_model.context_window_tokens`, lines 272–323](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/7590936ca565f3557b89e338d4e971bc1f6763fe/storage/vendor/contracts-v1/schemas/catalog-item.schema.json#L272-L323) | `catalog_store.item_versions.spec`, joined to `catalog_store.items.kind = 'model'`, member `/context_window_tokens` in `spec_model` | `term.context.window_tokens` (integer, tokens), with the same distinction from per-request budget above. | Candidate JSON-member mapping. The kind join is part of the target identity; `spec` as a whole must not receive this term. |
 | Same Schema #5 revision, [`storage/sql/020_items.sql`, lines 31–45](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/7590936ca565f3557b89e338d4e971bc1f6763fe/storage/sql/020_items.sql#L31-L45), and [`catalog-item.schema.json`, `spec_accelerator.vram_gb`, lines 469–493](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/7590936ca565f3557b89e338d4e971bc1f6763fe/storage/vendor/contracts-v1/schemas/catalog-item.schema.json#L469-L493) | `catalog_store.item_versions.spec`, joined to kind `accelerator`, member `/vram_gb` in `spec_accelerator` | Possible relation to `term.memory.device_vram_gb`, but not safe to bind yet. The concept says dedicated memory and decimal GB; the field's number alone does not encode dedicated versus unified memory or establish whether source values mean GB or GiB. | Unresolved. Keep historical values and units uninterpreted until owners set a policy; do not map this field to `term.memory.unified_gb`. |
 | Schema #4 at `d07135d16b38673a1b9bc24b2922b9998b867267`, [`model-hierarchy/sql/001_model_hierarchy.sql`, lines 68–80](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/d07135d16b38673a1b9bc24b2922b9998b867267/model-hierarchy/sql/001_model_hierarchy.sql#L68-L80) | `model_hierarchy.model_artifact.quantization` | Candidate `term.precision.weight` (named scheme, no scalar unit). Do not infer `term.precision.bits_per_weight` from `int4`, a `4-bit` label, or file size. A scheme name and an average numeric bits-per-parameter value have different meanings. | Candidate concept IDs remain draft; existing field does not store bits per weight. |
 
@@ -46,7 +46,30 @@ unit_basis: tokens
 review: null
 ```
 
-For a JSON member, replace `relation` and `column` with the containing table and column plus the discriminator and relative pointer. For example: table `catalog_store.item_versions`, column `spec`, `catalog_store.items.kind = 'model'`, pointer `/context_window_tokens`, schema definition `spec_model`. Do not use wildcard indices as if they were JSON Pointer syntax or attach a term to polymorphic `spec` without a kind scope. Preserve source and review pins when the term or schema changes; do not reinterpret old mappings in place.
+For a JSON member, keep the containing relation and column. Add the kind discriminator, relative JSON Pointer and an independent pin for the JSON Schema artifact. The SQL column is JSONB, so its migration alone cannot identify the schema used to interpret the contents.
+
+```yaml
+schema_source:
+  repository: Pick-Your-AI/pick-your-ai-schema
+  commit: 7590936ca565f3557b89e338d4e971bc1f6763fe
+  path: storage/sql/020_items.sql
+json_schema_source:
+  repository: Pick-Your-AI/pick-your-ai-schema
+  commit: 7590936ca565f3557b89e338d4e971bc1f6763fe
+  path: storage/vendor/contracts-v1/schemas/catalog-item.schema.json
+  definition: spec_model
+target:
+  kind: json_member
+  relation: catalog_store.item_versions
+  column: spec
+  discriminator: catalog_store.items.kind
+  equals: model
+  pointer: /context_window_tokens
+```
+
+The example uses the same term and review fields as the SQL example. Each source must resolve independently, even if both files are in one commit. Do not use wildcard indices as JSON Pointer syntax or attach one term to the entire polymorphic column.
+
+Never follow `deprecated_by` automatically. Check the replacement definition, scope and unit, preserve the historical binding, then record a new reviewed revision if the successor is appropriate.
 
 ## Migration and review path
 
