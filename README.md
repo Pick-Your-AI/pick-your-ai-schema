@@ -15,6 +15,6 @@ The Postgres database design behind the Pick Your AI catalog: tables, migrations
 Tracked in internal-discussion: [#19 Data schema and database](https://github.com/Pick-Your-AI/internal-discussion/issues/19) and the gap issues it links (#40–#54), starting with:
 
 - #40 Choose one ID scheme for every repo
-- #41 Decide normalized tables vs. JSON snapshots
+- #41 Decide normalized tables vs. JSON snapshots (draft proposal: [`storage/`](storage/README.md), not adopted)
 - #42 Add organization, license, region and currency entities
 - #43 Split models into family, release and artifact
