@@ -1,5 +1,7 @@
 # Roadmap
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/roadmaps/schema)
+
 Draft rollup of open work already recorded for this repository. It sets no dates or owners.
 
 | Milestone | Status | Source |
