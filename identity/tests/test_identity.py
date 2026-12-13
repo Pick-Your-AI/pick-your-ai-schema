@@ -204,6 +204,16 @@ class CheckerEndToEnd(unittest.TestCase):
         self.assertIsNone(report)
         self.assertTrue(fatal)
 
+    def test_unclassified_identifier_is_fatal(self):
+        config, roots = self.build({
+            'cat/a.json': {'id': 'Fixture Name', 'kind': 'tool'},
+            'hw/b.json': {'id': 'fixture-board', 'kind': 'motherboard'},
+            'ds/c.json': {'versions': [{'version_id': 'dataset.fixture-dataset@1'}]},
+        })
+        report, _, fatal = cc.run(config, roots)
+        self.assertEqual(report['findings']['unclassified']['count'], 1)
+        self.assertEqual(fatal, ["unclassified identifier 'Fixture Name' in cat:cat/a.json"])
+
 
 class CommittedOutputs(unittest.TestCase):
     """Offline checks of the committed mapping; no source repositories needed."""

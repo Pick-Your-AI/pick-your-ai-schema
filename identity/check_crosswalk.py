@@ -192,6 +192,7 @@ def run(config: dict, roots: dict[str, str]):
         occ['grammar'] = g_key
         if g_key is None:
             findings['unclassified'].append({'set': occ['set'], 'path': occ['path'], 'value': occ['value']})
+            fatal.append(f'unclassified identifier {occ["value"]!r} in {occ["set"]}:{occ["path"]}')
             continue
         g = grammars[g_key]
         stats = by_grammar[g_key]
