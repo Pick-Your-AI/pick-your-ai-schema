@@ -1,0 +1,13 @@
+-- psql -At output, PostgreSQL 18.7, fresh throwaway cluster
+cat.model.walk|FICTIONAL Model
+{"id": "catalog.walk.1", "kind": "catalog_snapshot", "created": true, "version": "1", "wire_sha256": "3fb716c8471836ef75f34b34d057d57536ae36dc3dab62f86b019b50fd6411ef", "body_jsonb_sha256": "3fb716c8471836ef75f34b34d057d57536ae36dc3dab62f86b019b50fd6411ef"}
+{"id": "prices.walk.1", "kind": "pricebook", "created": true, "version": "1", "wire_sha256": "f6ea3b037d590090dd45e914c13dc522cdbbd844a6a4c3f38e32b5dcd1d12c14", "body_jsonb_sha256": "f6ea3b037d590090dd45e914c13dc522cdbbd844a6a4c3f38e32b5dcd1d12c14"}
+{"id": "catalog.walk.2", "kind": "catalog_snapshot", "created": true, "version": "2", "wire_sha256": "2542a471d68aa4bb7e76e9b83170fe97449a673c287264e12371d214372dc29e", "body_jsonb_sha256": "2542a471d68aa4bb7e76e9b83170fe97449a673c287264e12371d214372dc29e"}
+catalog.walk.1|t|3fb716c8471836ef75f34b34d057d57536ae36dc3dab62f86b019b50fd6411ef
+catalog.walk.2|t|2542a471d68aa4bb7e76e9b83170fe97449a673c287264e12371d214372dc29e
+generated|3fb716c8471836ef75f34b34d057d57536ae36dc3dab62f86b019b50fd6411ef|1061
+t
+cat.model.walk|2026.12|catalog.walk.1
+cat.model.walk|2027.01|catalog.walk.2
+32768
+walkthrough ok
