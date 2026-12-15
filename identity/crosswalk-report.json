@@ -1,0 +1,807 @@
+{
+  "alias_rows": 413,
+  "canonical_pattern": "^(?=.{3,120}$)[a-z][a-z0-9]*(?:[_-][a-z0-9]+)*(?:\\.[a-z0-9]+(?:[_-][a-z0-9]+)*)+$",
+  "distinct_values": 2340,
+  "fatal": [],
+  "files_read": 434,
+  "findings": {
+    "ambiguous_reference": {
+      "count": 1,
+      "examples": [
+        {
+          "candidates": [
+            "cat.accelerator.nvidia-rtx-pro-6000-blackwell-workstation",
+            "cat.gpu.nvidia-rtx-pro-6000-blackwell-workstation"
+          ],
+          "key": "catalog_item_id",
+          "set": "research.pr532_rates",
+          "value": "nvidia-rtx-pro-6000-blackwell-workstation"
+        }
+      ]
+    },
+    "dangling_reference": {
+      "count": 7,
+      "examples": [
+        {
+          "count": 1,
+          "key": "module",
+          "set": "hardware.pr2_records",
+          "value": "LRDIMM"
+        },
+        {
+          "count": 1,
+          "key": "vendor_id",
+          "set": "applications.records",
+          "value": "vendor:arobi-technology-alliance"
+        },
+        {
+          "count": 10,
+          "key": "module",
+          "set": "hardware.pr2_records",
+          "value": "MRDIMM"
+        },
+        {
+          "count": 19,
+          "key": "module",
+          "set": "hardware.pr2_records",
+          "value": "RDIMM/3DS"
+        },
+        {
+          "count": 20,
+          "key": "module",
+          "set": "hardware.pr2_records",
+          "value": "DDR5"
+        },
+        {
+          "count": 30,
+          "key": "module",
+          "set": "hardware.pr2_records",
+          "value": "RDIMM"
+        },
+        {
+          "count": 4,
+          "key": "module",
+          "set": "hardware.pr2_records",
+          "value": "RDIMM/RDIMM-3DS"
+        }
+      ]
+    },
+    "legacy_v1_invalid": {
+      "count": 928,
+      "examples": [
+        {
+          "grammar": "datasets.version_id",
+          "value": "dataset.synthetic-example-corpus@1.0.0"
+        },
+        {
+          "grammar": "datasets.version_id",
+          "value": "dataset.synthetic-example-corpus@1.0.0"
+        },
+        {
+          "grammar": "research.evidence_slug",
+          "value": "power-raw-capture-A"
+        },
+        {
+          "grammar": "research.evidence_slug",
+          "value": "power-raw-capture-IDLE"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "ACE-Step/Ace-Step1.5"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "AlphaFold3"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "AutonLab/MOMENT-1-large"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "BAAI/bge-m3"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "BAAI/bge-reranker-v2-m3"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "BEATs_iter3+ AS2M / cpt2"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "Boltz-2"
+        },
+        {
+          "grammar": "t1.candidate_name",
+          "value": "DeepFilterNet3"
+        }
+      ]
+    },
+    "slug_in_multiple_kinds": {
+      "count": 2,
+      "examples": [
+        {
+          "repo_kinds": [
+            [
+              "hardware",
+              "gpu"
+            ],
+            [
+              "research",
+              "accelerator"
+            ]
+          ],
+          "slug": "nvidia-rtx-pro-6000-blackwell-workstation"
+        },
+        {
+          "repo_kinds": [
+            [
+              "research",
+              "accelerator"
+            ],
+            [
+              "research",
+              "agent_framework"
+            ],
+            [
+              "research",
+              "compute_profile"
+            ],
+            [
+              "research",
+              "context_policy"
+            ],
+            [
+              "research",
+              "cost_policy"
+            ],
+            [
+              "research",
+              "data_source"
+            ],
+            [
+              "research",
+              "deployment_mode"
+            ],
+            [
+              "research",
+              "deployment_target"
+            ],
+            [
+              "research",
+              "embedding_model"
+            ],
+            [
+              "research",
+              "evaluation_suite"
+            ],
+            [
+              "research",
+              "fine_tuned_model"
+            ],
+            [
+              "research",
+              "guardrail"
+            ],
+            [
+              "research",
+              "hosting_platform"
+            ],
+            [
+              "research",
+              "inference_engine"
+            ],
+            [
+              "research",
+              "integration"
+            ],
+            [
+              "research",
+              "knowledge_base"
+            ],
+            [
+              "research",
+              "mcp_server"
+            ],
+            [
+              "research",
+              "memory_store"
+            ],
+            [
+              "research",
+              "model"
+            ],
+            [
+              "research",
+              "model_provider"
+            ],
+            [
+              "research",
+              "monitoring_stack"
+            ],
+            [
+              "research",
+              "rag_pipeline"
+            ],
+            [
+              "research",
+              "storage"
+            ],
+            [
+              "research",
+              "tool"
+            ],
+            [
+              "research",
+              "training_compute"
+            ],
+            [
+              "research",
+              "training_dataset"
+            ],
+            [
+              "research",
+              "training_framework"
+            ],
+            [
+              "research",
+              "vector_database"
+            ],
+            [
+              "research",
+              "workload"
+            ]
+          ],
+          "slug": "fixture"
+        }
+      ]
+    }
+  },
+  "format": "pya-identity-crosswalk-report-v1",
+  "grammars": {
+    "applications.entity": {
+      "changed": 6,
+      "minted": 6,
+      "occurrences": 6,
+      "v1_valid": 6
+    },
+    "applications.scoped": {
+      "not_minted:scoped": 44,
+      "occurrences": 44,
+      "v1_valid": 44
+    },
+    "datasets.local_id": {
+      "not_minted:scoped": 2,
+      "occurrences": 2,
+      "published_pattern_unanchored": 1,
+      "v1_valid": 2
+    },
+    "datasets.record_id": {
+      "minted": 2,
+      "occurrences": 2,
+      "published_pattern_unanchored": 1,
+      "v1_valid": 2
+    },
+    "datasets.source_id": {
+      "not_minted:scoped": 2,
+      "occurrences": 2,
+      "published_pattern_unanchored": 1,
+      "v1_valid": 2
+    },
+    "datasets.version_id": {
+      "minted": 2,
+      "occurrences": 2,
+      "published_pattern_unanchored": 1,
+      "v1_invalid": 2
+    },
+    "hardware.slug": {
+      "changed": 240,
+      "minted": 240,
+      "occurrences": 240,
+      "v1_valid": 240
+    },
+    "papers.entity": {
+      "minted": 16,
+      "occurrences": 16,
+      "v1_valid": 16
+    },
+    "papers.register": {
+      "not_minted:register": 20,
+      "occurrences": 20,
+      "v1_valid": 20
+    },
+    "pipeline.urn": {
+      "not_minted:alias_only": 18,
+      "occurrences": 18,
+      "v1_valid": 18
+    },
+    "pipeline.urn_child": {
+      "not_minted:scoped": 6,
+      "occurrences": 6,
+      "v1_valid": 6
+    },
+    "research.bare_slug": {
+      "changed": 68,
+      "minted": 68,
+      "occurrences": 68,
+      "v1_valid": 68
+    },
+    "research.evidence_slug": {
+      "not_minted:alias_only": 29,
+      "occurrences": 29,
+      "v1_invalid": 2,
+      "v1_valid": 27
+    },
+    "research.kind_dot": {
+      "changed": 38,
+      "minted": 38,
+      "occurrences": 38,
+      "v1_valid": 38
+    },
+    "research.pricebook_id": {
+      "not_minted:register": 5,
+      "occurrences": 5,
+      "v1_valid": 5
+    },
+    "research.pricebook_rate_id": {
+      "not_minted:scoped": 30,
+      "occurrences": 30,
+      "v1_valid": 30
+    },
+    "t1.candidate_name": {
+      "not_minted:not_identity": 248,
+      "occurrences": 248,
+      "v1_invalid": 141,
+      "v1_valid": 107
+    },
+    "t1.recorded_ref": {
+      "not_minted:not_identity": 93,
+      "occurrences": 93,
+      "v1_invalid": 81,
+      "v1_valid": 12
+    },
+    "v1.cat": {
+      "minted": 47,
+      "occurrences": 47,
+      "v1_valid": 47
+    },
+    "website.demo_key": {
+      "not_minted:alias_only": 1542,
+      "occurrences": 1542,
+      "v1_invalid": 702,
+      "v1_valid": 840
+    }
+  },
+  "occurrences": 2458,
+  "record_sets": {
+    "applications.claims": {
+      "distinct": 12,
+      "grammars": [
+        "applications.scoped"
+      ],
+      "minted": 0,
+      "occurrences": 12,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "applications.entities": {
+      "distinct": 3,
+      "grammars": [
+        "applications.entity"
+      ],
+      "minted": 3,
+      "occurrences": 3,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "applications.fixture_scoped": {
+      "distinct": 17,
+      "grammars": [
+        "applications.scoped"
+      ],
+      "minted": 0,
+      "occurrences": 17,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "applications.fixtures": {
+      "distinct": 2,
+      "grammars": [
+        "applications.entity"
+      ],
+      "minted": 2,
+      "occurrences": 2,
+      "own_id_field": "record_id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "applications.records": {
+      "distinct": 1,
+      "grammars": [
+        "applications.entity"
+      ],
+      "minted": 1,
+      "occurrences": 1,
+      "own_id_field": "record_id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "applications.sightings": {
+      "distinct": 2,
+      "grammars": [
+        "applications.scoped"
+      ],
+      "minted": 0,
+      "occurrences": 2,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "applications.sources": {
+      "distinct": 13,
+      "grammars": [
+        "applications.scoped"
+      ],
+      "minted": 0,
+      "occurrences": 13,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "applications",
+      "v1_invalid": 0
+    },
+    "datasets.pr90_records": {
+      "distinct": 1,
+      "grammars": [
+        "datasets.record_id"
+      ],
+      "minted": 1,
+      "occurrences": 1,
+      "own_id_field": "record_id",
+      "ref": "pr90",
+      "repo": "datasets",
+      "v1_invalid": 0
+    },
+    "datasets.pr90_versions": {
+      "distinct": 1,
+      "grammars": [
+        "datasets.version_id"
+      ],
+      "minted": 1,
+      "occurrences": 1,
+      "own_id_field": "version_id",
+      "ref": "pr90",
+      "repo": "datasets",
+      "v1_invalid": 1
+    },
+    "datasets.records": {
+      "distinct": 1,
+      "grammars": [
+        "datasets.record_id"
+      ],
+      "minted": 1,
+      "occurrences": 1,
+      "own_id_field": "record_id",
+      "ref": "main",
+      "repo": "datasets",
+      "v1_invalid": 0
+    },
+    "datasets.sources": {
+      "distinct": 2,
+      "grammars": [
+        "datasets.source_id"
+      ],
+      "minted": 0,
+      "occurrences": 2,
+      "own_id_field": "source_id",
+      "ref": "main",
+      "repo": "datasets",
+      "v1_invalid": 0
+    },
+    "datasets.splits": {
+      "distinct": 2,
+      "grammars": [
+        "datasets.local_id"
+      ],
+      "minted": 0,
+      "occurrences": 2,
+      "own_id_field": "split_id",
+      "ref": "main",
+      "repo": "datasets",
+      "v1_invalid": 0
+    },
+    "datasets.versions": {
+      "distinct": 1,
+      "grammars": [
+        "datasets.version_id"
+      ],
+      "minted": 1,
+      "occurrences": 1,
+      "own_id_field": "version_id",
+      "ref": "main",
+      "repo": "datasets",
+      "v1_invalid": 1
+    },
+    "hardware.pr2_records": {
+      "distinct": 240,
+      "grammars": [
+        "hardware.slug"
+      ],
+      "minted": 240,
+      "occurrences": 240,
+      "own_id_field": "id",
+      "ref": "pr2",
+      "repo": "hardware",
+      "v1_invalid": 0
+    },
+    "papers.catalog_records": {
+      "distinct": 4,
+      "grammars": [
+        "papers.entity"
+      ],
+      "minted": 4,
+      "occurrences": 4,
+      "own_id_field": "record_id",
+      "ref": "main",
+      "repo": "papers",
+      "v1_invalid": 0
+    },
+    "papers.graph_edges": {
+      "distinct": 8,
+      "grammars": [
+        "papers.register"
+      ],
+      "minted": 0,
+      "occurrences": 8,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "papers",
+      "v1_invalid": 0
+    },
+    "papers.graph_nodes": {
+      "distinct": 12,
+      "grammars": [
+        "papers.entity"
+      ],
+      "minted": 12,
+      "occurrences": 12,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "papers",
+      "v1_invalid": 0
+    },
+    "papers.registers": {
+      "distinct": 12,
+      "grammars": [
+        "papers.register"
+      ],
+      "minted": 0,
+      "occurrences": 12,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "papers",
+      "v1_invalid": 0
+    },
+    "pipeline.pr114_entities": {
+      "distinct": 13,
+      "grammars": [
+        "pipeline.urn"
+      ],
+      "minted": 0,
+      "occurrences": 13,
+      "own_id_field": "id",
+      "ref": "pr114",
+      "repo": "catalog-pipeline",
+      "v1_invalid": 0
+    },
+    "pipeline.v0_1_claims": {
+      "distinct": 6,
+      "grammars": [
+        "pipeline.urn_child"
+      ],
+      "minted": 0,
+      "occurrences": 6,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "catalog-pipeline",
+      "v1_invalid": 0
+    },
+    "pipeline.v0_1_examples": {
+      "distinct": 5,
+      "grammars": [
+        "pipeline.urn"
+      ],
+      "minted": 0,
+      "occurrences": 5,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "catalog-pipeline",
+      "v1_invalid": 0
+    },
+    "research.catalog_proposals": {
+      "distinct": 124,
+      "grammars": [
+        "v1.cat",
+        "research.kind_dot",
+        "research.bare_slug"
+      ],
+      "minted": 124,
+      "occurrences": 124,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "research",
+      "v1_invalid": 0
+    },
+    "research.pr526_candidates": {
+      "distinct": 248,
+      "grammars": [
+        "t1.candidate_name"
+      ],
+      "minted": 0,
+      "occurrences": 248,
+      "own_id_field": "candidate",
+      "ref": "pr526",
+      "repo": "research",
+      "v1_invalid": 141
+    },
+    "research.pr526_recorded_refs": {
+      "distinct": 92,
+      "grammars": [
+        "t1.recorded_ref"
+      ],
+      "minted": 0,
+      "occurrences": 93,
+      "own_id_field": "value|repository",
+      "ref": "pr526",
+      "repo": "research",
+      "v1_invalid": 81
+    },
+    "research.pr532_pricebooks": {
+      "distinct": 5,
+      "grammars": [
+        "research.pricebook_id"
+      ],
+      "minted": 0,
+      "occurrences": 5,
+      "own_id_field": "id",
+      "ref": "pr532",
+      "repo": "research",
+      "v1_invalid": 0
+    },
+    "research.pr532_rates": {
+      "distinct": 30,
+      "grammars": [
+        "research.pricebook_rate_id"
+      ],
+      "minted": 0,
+      "occurrences": 30,
+      "own_id_field": "id",
+      "ref": "pr532",
+      "repo": "research",
+      "v1_invalid": 0
+    },
+    "research.pr533_evidence": {
+      "distinct": 29,
+      "grammars": [
+        "research.evidence_slug"
+      ],
+      "minted": 0,
+      "occurrences": 29,
+      "own_id_field": "id",
+      "ref": "pr533",
+      "repo": "research",
+      "v1_invalid": 2
+    },
+    "research.v1_example_catalog": {
+      "distinct": 29,
+      "grammars": [
+        "v1.cat"
+      ],
+      "minted": 29,
+      "occurrences": 29,
+      "own_id_field": "id",
+      "ref": "main",
+      "repo": "research",
+      "v1_invalid": 0
+    },
+    "website.pr365_catalog": {
+      "distinct": 56,
+      "grammars": [
+        "website.demo_key"
+      ],
+      "minted": 0,
+      "occurrences": 56,
+      "own_id_field": "id",
+      "ref": "pr365",
+      "repo": "website",
+      "v1_invalid": 1
+    },
+    "website.pr365_offers": {
+      "distinct": 1471,
+      "grammars": [
+        "website.demo_key"
+      ],
+      "minted": 0,
+      "occurrences": 1486,
+      "own_id_field": "id",
+      "ref": "pr365",
+      "repo": "website",
+      "v1_invalid": 701
+    }
+  },
+  "references": {
+    "ambiguous": 1,
+    "dangling": 85,
+    "ignored_not_identifier": 40,
+    "resolved": 367,
+    "resolved_rewritten": 327,
+    "total": 453
+  },
+  "rejected_alternatives": {
+    "separator_rewrite_collisions": {
+      "count": 0,
+      "examples": []
+    },
+    "separator_rewrite_urn_round_trip_failures": {
+      "count": 0,
+      "examples": []
+    },
+    "separator_rewrite_v1_invalid": {
+      "count": 701,
+      "examples": [
+        "azure:Standard_NC40ads_H100_v5:low_priority",
+        "azure:Standard_NC40ads_H100_v5:on_demand",
+        "azure:Standard_NC40ads_H100_v5:reserved_1year_per_hour",
+        "azure:Standard_NC40ads_H100_v5:reserved_3years_per_hour",
+        "azure:Standard_NC40ads_H100_v5:spot",
+        "azure:Standard_ND128isr_NDR_GB200_v6:on_demand",
+        "azure:Standard_ND128isr_NDR_GB200_v6:reserved_1year_per_hour",
+        "azure:Standard_ND128isr_NDR_GB200_v6:reserved_3years_per_hour",
+        "azure:Standard_ND96amsr_A100_v4:low_priority",
+        "azure:Standard_ND96amsr_A100_v4:on_demand",
+        "azure:Standard_ND96amsr_A100_v4:reserved_1year_per_hour",
+        "azure:Standard_ND96amsr_A100_v4:reserved_3years_per_hour"
+      ]
+    }
+  },
+  "repos": {
+    "applications": {
+      "main": "96b3c6d8e504008eec63118183d0c169bba35171"
+    },
+    "catalog-pipeline": {
+      "main": "a568ef2ebe4035175c51f2fee521a630981cc39a",
+      "pr114": "0f8558a1e85a4ce875540b23c0bd31086ef22631"
+    },
+    "datasets": {
+      "main": "7b4622c874113367c0c4f4acbdd557ed44414c50",
+      "pr90": "a781e84cf3ec9de25de8cee010fd9926788b3486"
+    },
+    "hardware": {
+      "pr2": "27969803ab491435f59d1fb87a26ff5d9edea21d"
+    },
+    "papers": {
+      "main": "12a9948799ed73e6efe468418e9d339dc5a1ff14"
+    },
+    "research": {
+      "main": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+      "pr526": "2c92bee9b48e80471750710d5f823778aff663e4",
+      "pr532": "bb95bce54e83cb81379894a175b924da22300b1b",
+      "pr533": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159"
+    },
+    "website": {
+      "pr365": "c920729b48b5c2c664f97e90a70829f09976bc5e"
+    }
+  },
+  "status": "proposal-not-adopted",
+  "v1_id_pattern": "^[a-z][a-z0-9._:-]{2,119}$"
+}
