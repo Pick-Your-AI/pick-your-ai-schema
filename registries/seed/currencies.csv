@@ -1,0 +1,14 @@
+code,numeric_code,minor_units,name,status,withdrawn
+AUD,036,2,Australian Dollar,active,
+CAD,124,2,Canadian Dollar,active,
+CHF,756,2,Swiss Franc,active,
+CNY,156,2,Yuan Renminbi,active,
+DEM,276,,Deutsche Mark,historic,2002-03
+EUR,978,2,Euro,active,
+GBP,826,2,Pound Sterling,active,
+INR,356,2,Indian Rupee,active,
+JPY,392,0,Yen,active,
+KRW,410,0,Won,active,
+KWD,414,3,Kuwaiti Dinar,active,
+USD,840,2,US Dollar,active,
+XXX,999,,No currency (codes for transactions where no currency is involved),special,
