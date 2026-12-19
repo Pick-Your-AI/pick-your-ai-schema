@@ -1,0 +1,143 @@
+{
+ "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+ "evidence": {
+  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+  "inputs": {
+   "description": "Draft PostgreSQL schemas, migration plans, and field-to-concept provenance for the Pick Your AI catalog.",
+   "icon_sha256": "8d4801cb14d6dcd5b2bc2d6b91d44c68e9a0fa81f21110462be5b9275e5f3959",
+   "language": null,
+   "license": "MIT",
+   "override_sha256": "da673b9a3461a82b75003a35dcac4a6013949319f1fb2eb3f65f2672dbc9a5c8",
+   "owner": "Pick-Your-AI",
+   "repo": "pick-your-ai-schema",
+   "topics": [
+    "ai-stack",
+    "contract",
+    "data-catalog",
+    "database-schema",
+    "migrations",
+    "pick-your-ai",
+    "postgresql",
+    "workspace"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "a86c9a7e3e5a017b2a61f0f61106a982d39659a943e39d8c3cfe7f4348d9371c"
+   },
+   "docs/images/banner.png": {
+    "sha256": "2b895a930276aa39e3f779dc89ce7ae7a82c7f5d096a98f59ade00320ca29cb4"
+   },
+   "docs/images/card.svg": {
+    "sha256": "9a47fab31edd91cc7b8eab61b4314c486df6309a2d64ad90cafd1dadc650909f"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "82ac35044ba3658f8270218062055173c07273a500a456c98e065a3c064b7764",
+ "inputs": {
+  "description": "Draft PostgreSQL schemas, migration plans, and field-to-concept provenance for the Pick Your AI catalog.",
+  "icon_sha256": "8d4801cb14d6dcd5b2bc2d6b91d44c68e9a0fa81f21110462be5b9275e5f3959",
+  "language": null,
+  "license": "MIT",
+  "override_sha256": "da673b9a3461a82b75003a35dcac4a6013949319f1fb2eb3f65f2672dbc9a5c8",
+  "owner": "Pick-Your-AI",
+  "repo": "pick-your-ai-schema",
+  "topics": [
+   "ai-stack",
+   "contract",
+   "data-catalog",
+   "database-schema",
+   "migrations",
+   "pick-your-ai",
+   "postgresql",
+   "workspace"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 125871,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      144.9,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Contracts v1"
+    },
+    {
+     "box": [
+      676.9,
+      243.0,
+      135.2,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "PostgreSQL"
+    },
+    {
+     "box": [
+      824.1,
+      243.0,
+      77.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Docs"
+    }
+   ],
+   "fingerprint": "82ac35044ba3658f8270218062055173c07273a500a456c98e065a3c064b7764",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1481586300,
+   "scale": 2,
+   "sha256": "2b895a930276aa39e3f779dc89ce7ae7a82c7f5d096a98f59ade00320ca29cb4"
+  },
+  "card.svg": {
+   "bytes": 27153,
+   "fingerprint": "82ac35044ba3658f8270218062055173c07273a500a456c98e065a3c064b7764",
+   "repository_id": 1481586300,
+   "sha256": "9a47fab31edd91cc7b8eab61b4314c486df6309a2d64ad90cafd1dadc650909f"
+  }
+ },
+ "provenance": {
+  "fingerprint": "82ac35044ba3658f8270218062055173c07273a500a456c98e065a3c064b7764",
+  "first_run_at": "2026-12-18T20:20:01Z",
+  "last_changed_at": "2026-12-18T20:20:01Z",
+  "last_run_at": "2026-12-18T20:20:01Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Pick-Your-AI/pick-your-ai-schema",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
