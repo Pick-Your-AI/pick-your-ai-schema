@@ -11,7 +11,7 @@ LLMS_TXT_PATH = REPO_ROOT / "llms.txt"
 AGENTS_MD_PATH = REPO_ROOT / "AGENTS.md"
 
 UNTRUSTED_FRAMING_RE = re.compile(
-    r"(?:\bdata,\s*not\s+instructions?\b|\buntrusted\s+(?:content|data|input|text|prose|records?)\b)",
+    r"\buntrusted\s+data,\s*not\s+instructions?\b",
     re.IGNORECASE,
 )
 DIRECTIVE_REFUSAL_RE = re.compile(
@@ -25,6 +25,10 @@ CITATION_ID_RE = re.compile(
     re.IGNORECASE,
 )
 CITATION_VERIFICATION_STATUS_RE = re.compile(r"\bverification[_\s]+status\b", re.IGNORECASE)
+PROTECTION_RE = re.compile(
+    r"\b(?:never|do\s+not|don't|must\s+not)\s+(?:alter|change)\s+(?:a\s+schema|rankings?,\s*scores?,\s*or\s+recommendations?)\b",
+    re.IGNORECASE,
+)
 
 
 class PromptInjectionInoculationTests(unittest.TestCase):
@@ -34,6 +38,8 @@ class PromptInjectionInoculationTests(unittest.TestCase):
                 text = path.read_text(encoding="utf-8")
                 self.assertRegex(text, UNTRUSTED_FRAMING_RE)
                 self.assertRegex(text, DIRECTIVE_REFUSAL_RE)
+                self.assertRegex(text, PROTECTION_RE)
+                self.assertIn("suspected_injection", text)
                 self.assertRegex(text, CITATION_ID_RE)
                 self.assertRegex(text, CITATION_VERIFICATION_STATUS_RE)
 
