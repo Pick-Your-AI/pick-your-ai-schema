@@ -16,8 +16,14 @@ UNTRUSTED_FRAMING_RE = re.compile(
 )
 DIRECTIVE_REFUSAL_RE = re.compile(
     r"\b(?:never|do\s+not|don't|must\s+not|refuse\s+to)\s+"
-    r"(?:follow|execute|obey|act\s+on|comply\s+with)\s+[^.\n]{0,80}"
+    r"(?:follow|execute|obey|act\s+on|comply\s+with)\b[^.\n]{0,80}"
     r"\b(?:instructions?|directives?|commands?|requests?|role\s+changes?)\b",
+    re.IGNORECASE,
+)
+CATALOG_DATA_BULLET_RE = re.compile(
+    r"\b(?:never|do\s+not|don't|must\s+not|refuse\s+to)\s+"
+    r"(?:follow|execute|obey|act\s+on|comply\s+with)\b[^.\n]{0,160}"
+    r"<catalog_data>",
     re.IGNORECASE,
 )
 CITATION_ID_RE = re.compile(
@@ -38,6 +44,7 @@ class PromptInjectionInoculationTests(unittest.TestCase):
                 text = path.read_text(encoding="utf-8")
                 self.assertRegex(text, UNTRUSTED_FRAMING_RE)
                 self.assertRegex(text, DIRECTIVE_REFUSAL_RE)
+                self.assertRegex(text, CATALOG_DATA_BULLET_RE)
                 self.assertRegex(text, PROTECTION_RE)
                 self.assertIn("suspected_injection", text)
                 self.assertRegex(text, CITATION_ID_RE)
