@@ -1,0 +1,4 @@
+DROP VIEW IF EXISTS pya_registry.price_rate_resolution;
+DROP VIEW IF EXISTS pya_registry.unbound_catalog_refs;
+ALTER TABLE pya_registry.catalog_organization_link DROP CONSTRAINT IF EXISTS catalog_organization_link_item_fk;
+ALTER TABLE pya_registry.catalog_license_assertion DROP CONSTRAINT IF EXISTS catalog_license_assertion_item_version_fk;

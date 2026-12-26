@@ -1,0 +1,13 @@
+id,display_name,homepage_uri,status,merged_into_id,source_uri,notes
+org.amazon-web-services,Amazon Web Services,https://aws.amazon.com/,active,,https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html,Operator of Amazon Bedrock/EC2/S3/EBS catalog items; legal entity not asserted.
+org.anthropic,Anthropic,https://www.anthropic.com/,active,,https://platform.claude.com/docs/en/models/sonnet-5-5/overview,Publisher and API operator for catalog model items.
+org.baai,BAAI,https://huggingface.co/BAAI,active,,https://huggingface.co/BAAI,Model publisher identified by its Hugging Face namespace; legal name not asserted.
+org.cloudflare,Cloudflare,https://www.cloudflare.com/,active,,https://developers.cloudflare.com/r2/pricing/,Operator of R2 object storage.
+org.google,Google,https://ai.google.dev/,active,,https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash,Operator of the Gemini API catalog provider.
+org.hugging-face,Hugging Face,https://huggingface.co/,active,,https://huggingface.co/docs/inference-endpoints/pricing,Hub distributor and Inference Endpoints operator.
+org.intfloat,intfloat,https://huggingface.co/intfloat,active,,https://huggingface.co/intfloat,Model publisher identified by its Hugging Face namespace; legal name not asserted.
+org.modal,Modal,https://modal.com/,active,,https://modal.com/docs/guide/region-selection,Operator of Modal Functions and Volumes.
+org.nvidia,NVIDIA,https://www.nvidia.com/,active,,https://www.nvidia.com/en-us/data-center/l40s/,Accelerator manufacturer.
+org.openai,OpenAI,https://openai.com/,active,,https://developers.openai.com/api/docs/models/gpt-5.4,Publisher and API operator for catalog model items.
+org.qwen,Qwen,https://huggingface.co/Qwen,active,,https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/README.md,Model publisher identified by its Hugging Face namespace; parent organization not asserted.
+org.runpod,Runpod,https://www.runpod.io/,active,,https://docs.runpod.io/pods/pricing,Operator of Runpod Pods/Serverless/network volumes.

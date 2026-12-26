@@ -1,0 +1,30 @@
+{
+  "schema_version": "vnext-proposal",
+  "id": "vnext-egress-example-r2",
+  "revision": 1,
+  "captured_at": "2026-10-16T12:39:46Z",
+  "rates": [
+    {
+      "id": "r2-standard-egress-internet",
+      "catalog_item_id": "cloudflare-r2-standard",
+      "catalog_item_version": "2026-10-16",
+      "meter": "egress_internet_gb",
+      "unit_price": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "valid_from": "2026-10-16T12:39:46Z",
+      "provenance": {
+        "source_uri": "https://developers.cloudflare.com/r2/pricing/",
+        "checked_at": "2026-10-16T12:39:46Z",
+        "verification_status": "unverified",
+        "notes": "Restates the condition recorded on research rate r2-standard-storage (pricebook t2-hosting-2026-10-16): Internet egress is free for R2 itself. A present zero is a known price; an absent egress rate stays unknown."
+      },
+      "conditions": [
+        "R2 Standard only; other services or source transfer can charge.",
+        "Byte definition follows the vendor; not normalized."
+      ],
+      "price_type": "list"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+id,name,kind,document_kind,reference_uri,publisher_organization_id
+Apache-2.0,Apache License 2.0,spdx_listed,license,https://spdx.org/licenses/Apache-2.0.html,
+Elastic-2.0,Elastic License 2.0,spdx_listed,license,https://spdx.org/licenses/Elastic-2.0.html,
+MIT,MIT License,spdx_listed,license,https://spdx.org/licenses/MIT.html,
+PostgreSQL,PostgreSQL License,spdx_listed,license,https://spdx.org/licenses/PostgreSQL.html,
+LicenseRef-pya-anthropic-commercial-terms,Anthropic Commercial Terms of Service,license_ref,service_terms,https://www.anthropic.com/legal/commercial-terms,org.anthropic
+LicenseRef-pya-openai-services-agreement,OpenAI Services Agreement,license_ref,service_terms,https://openai.com/policies/services-agreement/,org.openai
