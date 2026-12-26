@@ -1,0 +1,406 @@
+{
+  "format": "pya-model-hierarchy-draft-0.1",
+  "synthetic": false,
+  "notes": "Public-evidence fixture. Every fact is copied from pick-your-ai-research at 01608126652bd67bafd61763039a2e2d9ffaf8e1; paths are listed in sources. Family membership is deliberately unresolved (no source establishes it; names are not evidence). No weights are redistributed; hashes are identity evidence, not rights grants.",
+  "sources": [
+    "research/T1-model-selection/artifact-notices.md",
+    "research/T1-model-selection/ai-model.md",
+    "research/market/measurements/mr09-smollm2-artifacts.json",
+    "evidence/mr09-smollm2-135m-instruct.json",
+    "evidence/mr09-smollm2-f16-gguf.json",
+    "catalog/proposals/t1-model-sonnet55-anthropic.json",
+    "catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+    "catalog/proposals/t2-engine-vllm-v0.31.0.json",
+    "research/T2-infrastructure/inference-engine.md",
+    "research/T2-infrastructure/rules/engine-compatibility.md"
+  ],
+  "model_family": [],
+  "model_release": [
+    {
+      "release_id": "rel.qwen.qwen3-8b.b968826",
+      "display_name": "Qwen3-8B",
+      "version": "b968826d9c46dd6066d109eabc6255188de91218",
+      "publisher_ref": "cat.model_provider.qwen",
+      "publisher_model_id": "Qwen/Qwen3-8B",
+      "source_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "model_type": "generative",
+      "modalities_in": [
+        "text"
+      ],
+      "modalities_out": [
+        "text"
+      ],
+      "access_modes": [
+        "weights"
+      ],
+      "weight_access": "open",
+      "license_spdx": "Apache-2.0",
+      "provenance": [
+        {
+          "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/research/T1-model-selection/ai-model.md",
+          "checked_at": "2026-10-18T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Self-hosted text-generation checkpoint, Apache-2.0, BF16 Safetensors source. Context semantics (native 32,768 vs YaRN 131,072 vs config 40,960) stay note-only until #40 decides, so context_window_tokens is intentionally absent."
+        }
+      ]
+    },
+    {
+      "release_id": "rel.huggingfacetb.smollm2-135m-instruct.12fd25f",
+      "display_name": "SmolLM2-135M-Instruct",
+      "version": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "publisher_ref": "cat.model_provider.huggingface",
+      "publisher_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "source_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "access_modes": [
+        "weights"
+      ],
+      "weight_access": "open",
+      "license_spdx": "Apache-2.0",
+      "provenance": [
+        {
+          "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/research/market/measurements/mr09-smollm2-artifacts.json",
+          "checked_at": "2026-10-16T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Publisher model card declares Apache-2.0; checksums are identity evidence, not a rights grant."
+        }
+      ]
+    },
+    {
+      "release_id": "rel.anthropic.claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5 (Anthropic direct, standard output)",
+      "version": "claude-sonnet-5-5",
+      "status": "active",
+      "provenance": [],
+      "model_type": "multimodal",
+      "modalities_in": [
+        "text",
+        "image"
+      ],
+      "modalities_out": [
+        "text"
+      ],
+      "context_window_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "supports_tool_calling": true,
+      "access_modes": [
+        "api"
+      ],
+      "declared_formats": [
+        "api_only"
+      ],
+      "license_ref": "https://www.anthropic.com/legal/commercial-terms"
+    }
+  ],
+  "model_artifact": [
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "release_id": "rel.qwen.qwen3-8b.b968826",
+      "derivation": "original",
+      "lineage_evidence": "publisher",
+      "distributor_ref": "cat.model_provider.qwen",
+      "repository_uri": "https://huggingface.co/Qwen/Qwen3-8B",
+      "repository_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "format": "safetensors",
+      "quantization": "BF16",
+      "v1_precision": "bf16",
+      "license_spdx": "Apache-2.0",
+      "provenance": [
+        {
+          "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/research/T1-model-selection/artifact-notices.md",
+          "checked_at": "2026-10-18T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "15-path inventory from the revision-specific Hub API; only LICENSE bytes were fetched and hashed."
+        }
+      ]
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "release_id": "rel.huggingfacetb.smollm2-135m-instruct.12fd25f",
+      "derivation": "original",
+      "lineage_evidence": "publisher",
+      "distributor_ref": "HuggingFaceTB",
+      "repository_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+      "repository_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "format": "safetensors",
+      "quantization": "BF16",
+      "v1_precision": "bf16",
+      "license_spdx": "Apache-2.0",
+      "provenance": [
+        {
+          "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/evidence/mr09-smollm2-135m-instruct.json",
+          "checked_at": "2026-10-16T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Locally observed SHA-256 of every listed file; weights not redistributed."
+        }
+      ]
+    },
+    {
+      "artifact_id": "art.bartowski.smollm2-135m-instruct-gguf.09816ac.f16",
+      "release_id": "rel.huggingfacetb.smollm2-135m-instruct.12fd25f",
+      "derivation": "converted",
+      "lineage_evidence": "distributor_declared",
+      "distributor_ref": "bartowski",
+      "repository_uri": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF",
+      "repository_revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "format": "gguf",
+      "quantization": "F16",
+      "v1_precision": "fp16",
+      "license_spdx": "Apache-2.0",
+      "total_bytes": 270885952,
+      "provenance": [
+        {
+          "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/evidence/mr09-smollm2-f16-gguf.json",
+          "checked_at": "2026-10-18T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Distributor and GGUF metadata label Apache-2.0. Conversion provenance beyond this exact file is unverified, so parent_artifact_id stays empty."
+        }
+      ]
+    }
+  ],
+  "model_artifact_file": [
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": ".gitattributes",
+      "role": "other",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/.gitattributes"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "LICENSE",
+      "role": "license",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/LICENSE",
+      "size_bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "hash_source": "local_observation"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "README.md",
+      "role": "readme",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/README.md"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "config.json",
+      "role": "config",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/config.json"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "generation_config.json",
+      "role": "config",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/generation_config.json"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "merges.txt",
+      "role": "tokenizer",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/merges.txt"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "model-00001-of-00005.safetensors",
+      "role": "weights",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/model-00001-of-00005.safetensors"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "model-00002-of-00005.safetensors",
+      "role": "weights",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/model-00002-of-00005.safetensors"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "model-00003-of-00005.safetensors",
+      "role": "weights",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/model-00003-of-00005.safetensors"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "model-00004-of-00005.safetensors",
+      "role": "weights",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/model-00004-of-00005.safetensors"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "model-00005-of-00005.safetensors",
+      "role": "weights",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/model-00005-of-00005.safetensors"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "model.safetensors.index.json",
+      "role": "weights_index",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/model.safetensors.index.json"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "tokenizer.json",
+      "role": "tokenizer",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/tokenizer.json"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "tokenizer_config.json",
+      "role": "tokenizer",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/tokenizer_config.json"
+    },
+    {
+      "artifact_id": "art.qwen.qwen3-8b.b968826.safetensors",
+      "path": "vocab.json",
+      "role": "tokenizer",
+      "source_uri": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/vocab.json"
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "path": "config.json",
+      "role": "config",
+      "size_bytes": 861,
+      "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+      "hash_source": "local_observation",
+      "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json"
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "path": "generation_config.json",
+      "role": "config",
+      "size_bytes": 132,
+      "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+      "hash_source": "local_observation",
+      "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/generation_config.json"
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "path": "tokenizer.json",
+      "role": "tokenizer",
+      "size_bytes": 2104556,
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "hash_source": "local_observation",
+      "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer.json"
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "path": "tokenizer_config.json",
+      "role": "tokenizer",
+      "size_bytes": 3764,
+      "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+      "hash_source": "local_observation",
+      "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer_config.json"
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "path": "special_tokens_map.json",
+      "role": "tokenizer",
+      "size_bytes": 655,
+      "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+      "hash_source": "local_observation",
+      "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/special_tokens_map.json"
+    },
+    {
+      "artifact_id": "art.huggingfacetb.smollm2-135m-instruct.12fd25f.safetensors",
+      "path": "model.safetensors",
+      "role": "weights",
+      "size_bytes": 269060552,
+      "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "hash_source": "local_observation",
+      "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/model.safetensors"
+    },
+    {
+      "artifact_id": "art.bartowski.smollm2-135m-instruct-gguf.09816ac.f16",
+      "path": "SmolLM2-135M-Instruct-f16.gguf",
+      "role": "weights",
+      "size_bytes": 270885952,
+      "sha256": "f535f83ec568d040f88ddc04a199fa6da90923bbb41d4dcaed02caa924d6ef57",
+      "hash_source": "local_and_publisher",
+      "source_uri": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-f16.gguf"
+    }
+  ],
+  "model_offering": [
+    {
+      "offering_link_id": "cat.model.sonnet55_anthropic",
+      "release_id": "rel.anthropic.claude-sonnet-5-5",
+      "provider_ref": "cat.model_provider.anthropic",
+      "display_name": "Claude Sonnet 5.5 (Anthropic direct, standard output)",
+      "selector_kind": "unknown",
+      "access_mode": "unknown",
+      "status": "active",
+      "capability_basis": "offering_evidence",
+      "spec_overrides": {},
+      "origin": "v1_import",
+      "v1_catalog_id": "cat.model.sonnet55_anthropic",
+      "v1_carry": {
+        "billing_class": "metered"
+      },
+      "provenance": [
+        {
+          "source_uri": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "checked_at": "2026-10-16T19:18:37Z",
+          "verification_status": "unverified",
+          "notes": "Published standard 1M context /128K output, text-image inputs and text outputs checked. Tool-use vendor claim from linked models overview, not measured workflow. Batch beta max output300K excluded. Fixed-release identity per publisher versioning documentation."
+        },
+        {
+          "source_uri": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "checked_at": "2026-10-16T19:18:37Z",
+          "verification_status": "unverified",
+          "notes": "Generation4.6-and-later dateless IDs name fixed snapshots. No invented dated alias."
+        },
+        {
+          "source_uri": "https://platform.claude.com/docs/en/models/overview",
+          "checked_at": "2026-10-17T06:19:25Z",
+          "verification_status": "unverified",
+          "notes": "Fresh primary documentation check: Compare models includes Sonnet5.5 and states current models support tool use. Explicit support for supports_tool_calling; not an independently exercised workflow. Original October16 provenance entries retained."
+        }
+      ],
+      "updated_at": "2026-10-17T06:19:25Z"
+    },
+    {
+      "offering_link_id": "off.anthropic.claude-sonnet-5-5.aws_bedrock",
+      "release_id": "rel.anthropic.claude-sonnet-5-5",
+      "provider_ref": "cat.model_provider.aws_bedrock",
+      "selector_kind": "unknown",
+      "access_mode": "api",
+      "capability_basis": "unknown",
+      "origin": "curated",
+      "provenance": [
+        {
+          "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/research/T1-model-selection/ai-model.md",
+          "checked_at": "2026-10-17T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Bedrock on-demand is a second API offering of the same publisher release. Route model ID, region and route-scoped limits are not recorded here."
+        }
+      ]
+    }
+  ],
+  "engine_format_list": [
+    {
+      "engine_ref": "inference-llama-cpp",
+      "engine_version": "v0.7.0",
+      "list_complete": true,
+      "source_uri": "https://github.com/Pick-Your-AI/pick-your-ai-research/blob/01608126652bd67bafd61763039a2e2d9ffaf8e1/research/T2-infrastructure/inference-engine.md"
+    },
+    {
+      "engine_ref": "inference-vllm",
+      "engine_version": "v0.31.0",
+      "list_complete": false,
+      "source_uri": null
+    }
+  ],
+  "engine_format": [
+    {
+      "engine_ref": "inference-llama-cpp",
+      "engine_version": "v0.7.0",
+      "format": "gguf"
+    },
+    {
+      "engine_ref": "inference-vllm",
+      "engine_version": "v0.31.0",
+      "format": "safetensors"
+    },
+    {
+      "engine_ref": "inference-vllm",
+      "engine_version": "v0.31.0",
+      "format": "pytorch"
+    }
+  ],
+  "artifact_engine_support": []
+}

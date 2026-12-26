@@ -1,0 +1,174 @@
+{
+  "format": "pya-model-hierarchy-draft-0.1",
+  "synthetic": true,
+  "notes": "FICTIONAL TEST FIXTURE. Names, hashes, offerings and support statements are invented for schema tests only and carry no vendor, rights or measurement meaning.",
+  "model_family": [
+    {
+      "family_id": "fam.fixture-aurora",
+      "display_name": "FICTIONAL Aurora family",
+      "publisher_ref": "cat.model_provider.fixture",
+      "provenance": [{"checked_at": "2026-12-03T00:00:00Z", "verification_status": "user_supplied", "notes": "FICTIONAL TEST FIXTURE."}]
+    }
+  ],
+  "model_release": [
+    {
+      "release_id": "rel.fixture-aurora-7b-v1",
+      "family_id": "fam.fixture-aurora",
+      "display_name": "FICTIONAL Aurora 7B v1",
+      "version": "1.0.0",
+      "publisher_ref": "cat.model_provider.fixture",
+      "publisher_model_id": "fixture/aurora-7b",
+      "source_revision": "0000000000000000000000000000000000000001",
+      "status": "active",
+      "model_type": "generative",
+      "modalities_in": ["text"],
+      "modalities_out": ["text"],
+      "context_window_tokens": 8192,
+      "max_output_tokens": 1024,
+      "supports_tool_calling": true,
+      "access_modes": ["weights", "api"],
+      "weight_access": "open",
+      "license_spdx": "TEST-ONLY",
+      "provenance": [{"checked_at": "2026-12-03T00:00:00Z", "verification_status": "user_supplied", "notes": "FICTIONAL TEST FIXTURE."}],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "release_id": "rel.fixture-aurora-7b-v1-tuned",
+      "family_id": "fam.fixture-aurora",
+      "display_name": "FICTIONAL Aurora 7B v1 support-desk adapter",
+      "version": "1.0.0-adapter.1",
+      "derived_from_release_id": "rel.fixture-aurora-7b-v1",
+      "status": "preview",
+      "provenance": [],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "release_id": "rel.fixture-unfiled",
+      "display_name": "FICTIONAL release with unresolved family",
+      "version": "fixture-snapshot-2026-12-01",
+      "provenance": []
+    }
+  ],
+  "model_artifact": [
+    {
+      "artifact_id": "art.fixture-aurora-7b-v1.bf16",
+      "release_id": "rel.fixture-aurora-7b-v1",
+      "derivation": "original",
+      "lineage_evidence": "publisher",
+      "distributor_ref": "cat.model_provider.fixture",
+      "repository_uri": "https://example.invalid/fixture/aurora-7b",
+      "repository_revision": "0000000000000000000000000000000000000001",
+      "format": "safetensors",
+      "quantization": "BF16",
+      "v1_precision": "bf16",
+      "license_spdx": "TEST-ONLY",
+      "total_bytes": 14000000000
+    },
+    {
+      "artifact_id": "art.fixture-aurora-7b-v1.q4km",
+      "release_id": "rel.fixture-aurora-7b-v1",
+      "parent_artifact_id": "art.fixture-aurora-7b-v1.bf16",
+      "derivation": "quantized",
+      "lineage_evidence": "independently_verified",
+      "distributor_ref": "fixture-community-quantizer",
+      "repository_uri": "https://example.invalid/fixture/aurora-7b-gguf",
+      "repository_revision": "0000000000000000000000000000000000000002",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "license_spdx": "TEST-ONLY",
+      "total_bytes": 4300000000
+    },
+    {
+      "artifact_id": "art.fixture-aurora-7b-v1-tuned.lora",
+      "release_id": "rel.fixture-aurora-7b-v1-tuned",
+      "parent_artifact_id": "art.fixture-aurora-7b-v1.bf16",
+      "derivation": "adapter",
+      "lineage_evidence": "distributor_declared",
+      "format": "safetensors",
+      "quantization": "BF16",
+      "v1_precision": "bf16"
+    }
+  ],
+  "model_artifact_file": [
+    {"artifact_id": "art.fixture-aurora-7b-v1.bf16", "path": "model-00001-of-00002.safetensors", "role": "weights", "size_bytes": 7000000000, "sha256": "1111111111111111111111111111111111111111111111111111111111111111", "hash_source": "publisher_metadata"},
+    {"artifact_id": "art.fixture-aurora-7b-v1.bf16", "path": "model-00002-of-00002.safetensors", "role": "weights", "size_bytes": 7000000000},
+    {"artifact_id": "art.fixture-aurora-7b-v1.bf16", "path": "config.json", "role": "config", "size_bytes": 700, "sha256": "2222222222222222222222222222222222222222222222222222222222222222", "hash_source": "local_observation"},
+    {"artifact_id": "art.fixture-aurora-7b-v1.q4km", "path": "aurora-7b-Q4_K_M.gguf", "role": "weights", "size_bytes": 4300000000, "sha256": "3333333333333333333333333333333333333333333333333333333333333333", "hash_source": "local_and_publisher"}
+  ],
+  "model_offering": [
+    {
+      "offering_link_id": "off.fixture-aurora-7b-v1.api",
+      "release_id": "rel.fixture-aurora-7b-v1",
+      "provider_ref": "cat.model_provider.fixture",
+      "offering_ref": "urn:pya:synthetic:envelope:offering",
+      "display_name": "FICTIONAL Aurora 7B v1 (fixture API)",
+      "api_selector": "aurora-7b-2026-12-01",
+      "selector_kind": "pinned_snapshot",
+      "access_mode": "api",
+      "region": "us-east-fixture",
+      "status": "active",
+      "capability_basis": "offering_evidence",
+      "spec_overrides": {"access_modes": ["api"], "model_formats": ["api_only"], "max_output_tokens": 512},
+      "origin": "curated",
+      "v1_carry": {"billing_class": "metered"},
+      "provenance": [{"checked_at": "2026-12-03T00:00:00Z", "verification_status": "user_supplied", "notes": "FICTIONAL TEST FIXTURE."}],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "offering_link_id": "off.fixture-aurora-7b-v1.weights",
+      "release_id": "rel.fixture-aurora-7b-v1",
+      "provider_ref": "cat.model_provider.fixture",
+      "selector_kind": "not_applicable",
+      "access_mode": "weights",
+      "capability_basis": "offering_evidence",
+      "spec_overrides": {"access_modes": ["weights"]},
+      "origin": "curated",
+      "v1_catalog_id": "cat.model.fixture-aurora-weights",
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "offering_link_id": "off.fixture-aurora-7b-v1.dedicated",
+      "release_id": "rel.fixture-aurora-7b-v1",
+      "artifact_id": "art.fixture-aurora-7b-v1.q4km",
+      "provider_ref": "cat.hosting_platform.fixture",
+      "selector_kind": "unknown",
+      "access_mode": "api",
+      "capability_basis": "unknown",
+      "origin": "curated"
+    }
+  ],
+  "engine_format_list": [
+    {"engine_ref": "cat.inference_engine.fixture", "engine_version": "2026.10-demo", "list_complete": false},
+    {"engine_ref": "cat.inference_engine.fixture-gguf", "engine_version": "1.0.0", "list_complete": true}
+  ],
+  "engine_format": [
+    {"engine_ref": "cat.inference_engine.fixture", "engine_version": "2026.10-demo", "format": "safetensors"},
+    {"engine_ref": "cat.inference_engine.fixture-gguf", "engine_version": "1.0.0", "format": "gguf"}
+  ],
+  "artifact_engine_support": [
+    {
+      "artifact_id": "art.fixture-aurora-7b-v1.bf16",
+      "engine_ref": "cat.inference_engine.fixture",
+      "engine_version": "2026.10-demo",
+      "backend": "cuda",
+      "support": "supported",
+      "basis": "reproduced",
+      "verification": "independently_reproduced",
+      "source_uri": "https://example.invalid/fixture/run-1",
+      "checked_at": "2026-12-03T00:00:00Z",
+      "notes": "FICTIONAL TEST FIXTURE."
+    },
+    {
+      "artifact_id": "art.fixture-aurora-7b-v1.q4km",
+      "engine_ref": "cat.inference_engine.fixture-gguf",
+      "engine_version": "1.0.0",
+      "backend": "unscoped",
+      "support": "unknown",
+      "basis": "conflicting_sources",
+      "verification": "not_verified",
+      "source_uri": "https://example.invalid/fixture/conflict",
+      "checked_at": "2026-12-03T00:00:00Z",
+      "notes": "FICTIONAL TEST FIXTURE: two sources disagree, so the outcome stays unknown."
+    }
+  ]
+}
